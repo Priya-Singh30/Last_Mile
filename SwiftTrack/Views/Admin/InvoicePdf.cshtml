@@ -1,0 +1,80 @@
+﻿@model DeliveryTrackingSystem.Models.Invoice
+@{
+    Layout = null; // IMPORTANT for PDF
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Invoice</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .invoice-box {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 8px 0;
+        }
+
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-box">
+        <h2>Invoice</h2>
+        <a asp-action="DownloadInvoicePdf" asp-route-id="@Model.InvoiceId" class="btn btn-danger">Download Pdf</a>
+        <p>
+            <strong>Invoice No:</strong> @Model.InvoiceNumber<br />
+            <strong>Date:</strong> @Model.GeneratedAt.ToString("dd MMM yyyy")
+        </p>
+        <hr />
+        <table>
+            <tr>
+                <td><strong>Pickup Pincode</strong></td>
+                <td>@Model.PickupPincode</td>
+            </tr>
+            <tr>
+                <td><strong>Drop Pincode</strong></td>
+                <td>@Model.DropPincode</td>
+            </tr>
+            <tr>
+                <td><strong>Distance</strong></td>
+                <td>@Model.DistanceKm km</td>
+            </tr>
+            <tr>
+                <td><strong>Weight</strong></td>
+                <td>@Model.Weight kg</td>
+            </tr>
+            <tr>
+                <td><strong>Payment Status</strong></td>
+                <td>@Model.PaymentStatus</td>
+            </tr>
+        </table>
+        <hr />
+        <p class="total">
+            Total Amount: ₹ @Model.ShippingCost
+        </p>
+    </div>
+</body>
+</html>

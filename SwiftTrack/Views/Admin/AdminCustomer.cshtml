@@ -1,0 +1,177 @@
+﻿@{
+    ViewData["Title"] = "Customers";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<!-- Header -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <h1>Customers</h1>
+        <p>Manage customer accounts and orders</p>
+    </div>
+
+    <div class="header-right">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search customers..." />
+        </div>
+
+        <a asp-controller="Admin" asp-action="AddCustomer" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Customer
+        </a>
+    </div>
+</header>
+
+<!-- Customers Table -->
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Total Orders</th>
+                <th>Total Spent</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>
+                    <div class="user-cell">
+                        <div class="avatar">JD</div>
+                        <div>
+                            <strong>John Doe</strong>
+                            <small>ID: #CUS-001</small>
+                        </div>
+                    </div>
+                </td>
+                <td>john.doe@email.com</td>
+                <td>+1 234-567-8901</td>
+                <td>24</td>
+                <td>$1,245.00</td>
+                <td><span class="status status-delivered">Active</span></td>
+                <td>Jan 15, 2024</td>
+                <td class="actions">
+                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn danger"><i class="fas fa-ban"></i></button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="user-cell">
+                        <div class="avatar">SM</div>
+                        <div>
+                            <strong>Sarah Miller</strong>
+                            <small>ID: #CUS-002</small>
+                        </div>
+                    </div>
+                </td>
+                <td>sarah.m@email.com</td>
+                <td>+1 234-567-8902</td>
+                <td>18</td>
+                <td>$892.50</td>
+                <td><span class="status status-delivered">Active</span></td>
+                <td>Feb 03, 2024</td>
+                <td class="actions">
+                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn danger"><i class="fas fa-ban"></i></button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="user-cell">
+                        <div class="avatar">RB</div>
+                        <div>
+                            <strong>Robert Brown</strong>
+                            <small>ID: #CUS-003</small>
+                        </div>
+                    </div>
+                </td>
+                <td>r.brown@email.com</td>
+                <td>+1 234-567-8903</td>
+                <td>42</td>
+                <td>$3,120.00</td>
+                <td><span class="status status-delivered">Active</span></td>
+                <td>Dec 20, 2023</td>
+                <td class="actions">
+                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn danger"><i class="fas fa-ban"></i></button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="user-cell">
+                        <div class="avatar">LW</div>
+                        <div>
+                            <strong>Lisa Wang</strong>
+                            <small>ID: #CUS-004</small>
+                        </div>
+                    </div>
+                </td>
+                <td>lisa.wang@email.com</td>
+                <td>+1 234-567-8904</td>
+                <td>8</td>
+                <td>$456.00</td>
+                <td><span class="status status-pending">Pending</span></td>
+                <td>Mar 10, 2024</td>
+                <td class="actions">
+                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn danger"><i class="fas fa-ban"></i></button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="user-cell">
+                        <div class="avatar">TG</div>
+                        <div>
+                            <strong>Tom Garcia</strong>
+                            <small>ID: #CUS-005</small>
+                        </div>
+                    </div>
+                </td>
+                <td>tom.g@email.com</td>
+                <td>+1 234-567-8905</td>
+                <td>3</td>
+                <td>$89.00</td>
+                <td><span class="status status-cancelled">Inactive</span></td>
+                <td>Jan 28, 2024</td>
+                <td class="actions">
+                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn danger"><i class="fas fa-ban"></i></button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <span class="page-info">Showing 1–5 of 156 customers</span>
+
+        <div class="page-controls">
+            <button class="page-btn" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">…</button>
+            <button class="page-btn">32</button>
+            <button class="page-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>

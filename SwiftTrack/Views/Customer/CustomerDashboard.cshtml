@@ -1,0 +1,272 @@
+﻿@{
+    ViewData["Title"] = "Customer page";
+    Layout = "~/Views/Shared/_Customer.cshtml";
+
+}
+<div class="dashboard">
+    
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="page-title">
+                <h1>My Deliveries</h1>
+                <p>Track and manage your deliveries</p>
+            </div>
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Enter tracking number..." />
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">2</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Active Delivery Tracking -->
+        <div class="tracking-card">
+            <h3>ACTIVE DELIVERY</h3>
+            <div class="tracking-number">DEL-2024-1248</div>
+
+            <div class="tracking-progress">
+                <div class="progress-step">
+                    <div class="progress-dot completed">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p>Order Placed</p>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-dot completed">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p>Picked Up</p>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-dot current">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <p>In Transit</p>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-dot"><i class="fas fa-home"></i></div>
+                    <p>Delivered</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon orange"><i class="fas fa-truck"></i></div>
+                </div>
+                <h3>2</h3>
+                <p>Active Deliveries</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <h3>24</h3>
+                <p>Completed Orders</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon blue"><i class="fas fa-clock"></i></div>
+                </div>
+                <h3>~25 min</h3>
+                <p>Est. Arrival</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon purple"><i class="fas fa-star"></i></div>
+                </div>
+                <h3>4.8</h3>
+                <p>Avg. Rating Given</p>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Delivery Details -->
+                <div class="card" style="margin-bottom: 24px">
+                    <div class="card-header">
+                        <h3>Delivery Details</h3>
+                        <button class="btn btn-primary"
+                                style="padding: 8px 16px; font-size: 12px">
+                            <i class="fas fa-phone"></i> Contact Agent
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="map-container"
+                             style="height: 200px; margin-bottom: 20px">
+                            <i class="fas fa-map-marked-alt" style="font-size: 36px"></i>
+                        </div>
+                        <div style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 20px;
+                  ">
+                            <div>
+                                <label style="
+                        font-size: 12px;
+                        color: var(--text-muted);
+                        display: block;
+                        margin-bottom: 4px;
+                      ">Delivery Agent</label>
+                                <p style="font-weight: 600">John Doe</p>
+                            </div>
+                            <div>
+                                <label style="
+                        font-size: 12px;
+                        color: var(--text-muted);
+                        display: block;
+                        margin-bottom: 4px;
+                      ">Vehicle</label>
+                                <p style="font-weight: 600">White Van • ABC-1234</p>
+                            </div>
+                            <div>
+                                <label style="
+                        font-size: 12px;
+                        color: var(--text-muted);
+                        display: block;
+                        margin-bottom: 4px;
+                      ">Delivery Address</label>
+                                <p style="font-weight: 600">123 Main Street, Downtown</p>
+                            </div>
+                            <div>
+                                <label style="
+                        font-size: 12px;
+                        color: var(--text-muted);
+                        display: block;
+                        margin-bottom: 4px;
+                      ">Estimated Time</label>
+                                <p style="font-weight: 600; color: var(--accent)">
+                                    2:30 PM - 3:00 PM
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Orders</h3>
+                        <a href="#" style="color: var(--accent); font-size: 14px">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="delivery-list">
+                            <div class="delivery-item">
+                                <div class="delivery-icon delivered">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="delivery-info">
+                                    <h4>DEL-2024-1200</h4>
+                                    <p>Delivered on Jan 10, 2024</p>
+                                </div>
+                                <span class="delivery-status status-delivered">Delivered</span>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon delivered">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="delivery-info">
+                                    <h4>DEL-2024-1180</h4>
+                                    <p>Delivered on Jan 8, 2024</p>
+                                </div>
+                                <span class="delivery-status status-delivered">Delivered</span>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon delivered">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="delivery-info">
+                                    <h4>DEL-2024-1150</h4>
+                                    <p>Delivered on Jan 5, 2024</p>
+                                </div>
+                                <span class="delivery-status status-delivered">Delivered</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Notifications -->
+                <div class="card" style="margin-bottom: 24px">
+                    <div class="card-header">
+                        <h3>Updates</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Out for Delivery</h4>
+                                    <p>Your package is on the way!</p>
+                                    <span class="activity-time">10 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Package Picked Up</h4>
+                                    <p>Agent collected your package</p>
+                                    <span class="activity-time">45 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Agent Assigned</h4>
+                                    <p>John Doe will deliver your package</p>
+                                    <span class="activity-time">1 hour ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Invoice -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Pending Invoice</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="text-align: center; padding: 20px">
+                            <div style="
+                      font-size: 36px;
+                      color: var(--accent);
+                      font-weight: 700;
+                      margin-bottom: 8px;
+                    ">
+                                $24.99
+                            </div>
+                            <p style="color: var(--text-secondary); margin-bottom: 20px">
+                                DEL-2024-1248
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%">
+                                <i class="fas fa-credit-card"></i> Pay Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

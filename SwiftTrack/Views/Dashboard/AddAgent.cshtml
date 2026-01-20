@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Add New Agent";
+    Layout = "~/Views/Shared/_Login.cshtml"; // Matches your other form layouts
+}
+
+<div class="gradient-bg min-vh-100 p-4">
+    <div class="container">
+        <div class="card shadow-lg border-0 col-lg-8 mx-auto">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 text-success"><i class="fas fa-user-plus me-2"></i>Add New Agent Details</h5>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Admin" asp-action="SaveAgent" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Agent ID</label>
+                            <input type="text" class="form-control" name="AgentId" placeholder="AG001" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" name="Name" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" name="Address" rows="2" required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" name="Email" placeholder="agent@swiftrack.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" name="Phone" required>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-success w-100">Save Agent Details</button>
+                            <a asp-controller="Dashboard" asp-action="Admin" asp-fragment="agents" class="btn btn-light w-100 mt-2">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

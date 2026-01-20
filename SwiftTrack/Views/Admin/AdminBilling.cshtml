@@ -1,0 +1,207 @@
+﻿@{
+    ViewData["Title"] = "Billing";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<!-- Header -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <h1>Billing & Payments</h1>
+        <p>Manage invoices and payment tracking</p>
+    </div>
+
+    <div class="header-right">
+        @* <button class="btn btn-secondary">
+            <i class="fas fa-download"></i> Export
+        </button> *@
+
+        <a asp-controller="Admin" asp-action="CreateInvoice" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create Invoice
+        </a>
+    </div>
+</header>
+
+<!-- Billing Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-dollar-sign"></i>
+        </div>
+        <h3>$45,230</h3>
+        <p>Total Revenue</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-file-invoice"></i>
+        </div>
+        <h3>156</h3>
+        <p>Total Invoices</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fas fa-clock"></i>
+        </div>
+        <h3>$8,450</h3>
+        <p>Pending Payments</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon red">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <h3>$2,100</h3>
+        <p>Overdue</p>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filters-bar">
+    <button class="filter-btn active">All Invoices</button>
+    <button class="filter-btn">Paid</button>
+    <button class="filter-btn">Pending</button>
+    <button class="filter-btn">Overdue</button>
+    <button class="filter-btn">Cancelled</button>
+</div>
+
+<!-- Invoices Table -->
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Invoice ID</th>
+                <th>Customer</th>
+                <th>Order ID</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th>Payment Method</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @* <!-- Static rows for now; replace with @foreach --> *@
+
+                    <tr>
+                        <td><strong>#INV-001</strong></td>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">JD</div>
+                                <span>John Doe</span>
+                            </div>
+                        </td>
+                        <td>#DEL-001</td>
+                        <td><strong>$125.00</strong></td>
+                        <td><span class="status status-delivered">Paid</span></td>
+                        <td>Jan 20, 2024</td>
+                        <td><i class="fab fa-cc-visa"></i> Visa •••• 4242</td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-download"></i></button>
+                            <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>#INV-002</strong></td>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">SM</div>
+                                <span>Sarah Miller</span>
+                            </div>
+                        </td>
+                        <td>#DEL-002</td>
+                        <td><strong>$89.50</strong></td>
+                        <td><span class="status status-pending">Pending</span></td>
+                        <td>Jan 25, 2024</td>
+                        <td>—</td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-download"></i></button>
+                            <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>#INV-003</strong></td>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">RB</div>
+                                <span>Robert Brown</span>
+                            </div>
+                        </td>
+                        <td>#DEL-003</td>
+                        <td><strong>$210.00</strong></td>
+                        <td><span class="status status-delivered">Paid</span></td>
+                        <td>Jan 18, 2024</td>
+                        <td><i class="fab fa-cc-mastercard"></i> MC •••• 5678</td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-download"></i></button>
+                            <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>#INV-004</strong></td>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">LW</div>
+                                <span>Lisa Wang</span>
+                            </div>
+                        </td>
+                        <td>#DEL-004</td>
+                        <td><strong>$156.75</strong></td>
+                        <td><span class="status status-cancelled">Overdue</span></td>
+                        <td>Jan 10, 2024</td>
+                        <td>—</td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-download"></i></button>
+                            <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>#INV-005</strong></td>
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">TG</div>
+                                <span>Tom Garcia</span>
+                            </div>
+                        </td>
+                        <td>#DEL-005</td>
+                        <td><strong>$45.00</strong></td>
+                        <td><span class="status status-assigned">Cancelled</span></td>
+                        <td>—</td>
+                        <td>Refunded</td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn"><i class="fas fa-download"></i></button>
+                            <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <span class="page-info">Showing 1–5 of 156 invoices</span>
+
+                <div class="page-controls">
+                    <button class="page-btn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">…</button>
+                    <button class="page-btn">32</button>
+                    <button class="page-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+</div>

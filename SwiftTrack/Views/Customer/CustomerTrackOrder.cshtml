@@ -1,0 +1,165 @@
+﻿@{
+    ViewData["Title"] = "CustomerTrackOrder page";
+    Layout = "~/Views/Shared/_Customer.cshtml";
+
+}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+       
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>Track Your Order</h1>
+                <p>Real-time delivery tracking</p>
+            </div>
+        </header>
+
+        <!-- Search Order -->
+        <div class="card">
+            <div class="track-search">
+                <div class="search-box large">
+                    <i class="fas fa-search"></i>
+                    <input type="text"
+                           placeholder="Enter your order ID (e.g., DEL-001)" />
+                </div>
+                <button class="btn btn-primary">
+                    <i class="fas fa-search"></i> Track
+                </button>
+            </div>
+        </div>
+
+        <!-- Active Order Tracking -->
+        <div class="tracking-layout">
+            <div class="card tracking-card">
+                <div class="card-header">
+                    <div>
+                        <h3>Order #DEL-001</h3>
+                        <span class="order-date">Placed on Jan 17, 2024</span>
+                    </div>
+                    <span class="status status-transit">In Transit</span>
+                </div>
+
+                <!-- Tracking Timeline -->
+                <div class="tracking-timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <strong>Order Placed</strong>
+                            <p>Your order has been confirmed</p>
+                            <span class="timeline-time">Jan 17, 9:00 AM</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <strong>Package Picked Up</strong>
+                            <p>Package collected from Warehouse A</p>
+                            <span class="timeline-time">Jan 17, 10:30 AM</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-marker">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <strong>Out for Delivery</strong>
+                            <p>Your package is on the way</p>
+                            <span class="timeline-time">Jan 17, 1:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item pending">
+                        <div class="timeline-marker">
+                            <span>4</span>
+                        </div>
+                        <div class="timeline-content">
+                            <strong>Delivered</strong>
+                            <p>Estimated: 2:30 PM - 3:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Agent Info -->
+                <div class="agent-info-card">
+                    <div class="agent-avatar large">MJ</div>
+                    <div class="agent-details">
+                        <strong>Mike Johnson</strong>
+                        <span>Your Delivery Agent</span>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                    <div class="agent-contact">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-comment"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Map -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Live Location</h3>
+                    <span class="eta-badge"><i class="fas fa-clock"></i> ETA: 45 min</span>
+                </div>
+                <div class="map-placeholder large">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Live Tracking Map</p>
+                    <span>Agent is 3.2 km away</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery Details -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Delivery Details</h3>
+            </div>
+            <div class="delivery-details-grid">
+                <div class="detail-item">
+                    <i class="fas fa-map-pin"></i>
+                    <div>
+                        <small>Delivery Address</small>
+                        <strong>123 Oak Street, Uptown, NY 10001</strong>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-box"></i>
+                    <div>
+                        <small>Package</small>
+                        <strong>2 items (5.2 kg)</strong>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div>
+                        <small>Payment</small>
+                        <strong>$125.00 (COD)</strong>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-sticky-note"></i>
+                    <div>
+                        <small>Instructions</small>
+                        <strong>Leave at front door if not home</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

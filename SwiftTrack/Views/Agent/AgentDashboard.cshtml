@@ -1,0 +1,337 @@
+﻿
+@{
+    ViewData["Title"] = "Agent Dashboard";
+    Layout = "~/Views/Shared/_Agent.cshtml";
+
+}
+
+
+<div class="dashboard-header">
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="page-title">
+                <h1>Agent Dashboard</h1>
+                <p>Your delivery tasks for today</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary">
+                    <i class="fas fa-play"></i> Start Route
+                </button>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Current Delivery -->
+        <div class="current-delivery">
+            <div class="current-delivery-header">
+                <div>
+                    <h3>CURRENT DELIVERY</h3>
+                    <h2>DEL-2024-1248</h2>
+                </div>
+                <div class="delivery-eta">
+                    <span>ETA</span>
+                    <strong>15 min</strong>
+                </div>
+            </div>
+            <div class="customer-details">
+                <div class="customer-detail">
+                    <label>Customer</label>
+                    <p>Jane Customer</p>
+                </div>
+                <div class="customer-detail">
+                    <label>Phone</label>
+                    <p>+1 234 567 8900</p>
+                </div>
+                <div class="customer-detail">
+                    <label>Address</label>
+                    <p>123 Main Street, Downtown</p>
+                </div>
+                <div class="customer-detail">
+                    <label>Package</label>
+                    <p>Small Box • 2.5 kg</p>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn primary">
+                    <i class="fas fa-navigation"></i> Navigate
+                </button>
+                <button class="action-btn secondary">
+                    <i class="fas fa-phone"></i> Call
+                </button>
+                <button class="action-btn secondary">
+                    <i class="fas fa-check"></i> Complete
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon blue"><i class="fas fa-box"></i></div>
+                </div>
+                <h3>12</h3>
+                <p>Today's Deliveries</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <h3>8</h3>
+                <p>Completed</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                </div>
+                <h3>4</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                </div>
+                <h3>$156</h3>
+                <p>Today's Earnings</p>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Route Map -->
+                <div class="card" style="margin-bottom: 24px">
+                    <div class="card-header">
+                        <h3>Today's Route</h3>
+                        <button class="btn btn-outline"
+                                style="padding: 8px 16px; font-size: 12px">
+                            <i class="fas fa-sync"></i> Optimize
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="map-container">
+                            <i class="fas fa-map-marked-alt" style="font-size: 48px"></i>
+                            <div class="map-overlay">
+                                <div class="map-stat">
+                                    <span>Total Distance</span>
+                                    <strong>24 km</strong>
+                                </div>
+                                <div class="map-stat">
+                                    <span>Est. Time</span>
+                                    <strong>2.5 hrs</strong>
+                                </div>
+                                <div class="map-stat">
+                                    <span>Stops</span>
+                                    <strong>4</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Queue -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Delivery Queue</h3>
+                        <span style="color: var(--text-secondary); font-size: 14px">4 remaining</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="delivery-list">
+                            <div class="delivery-item"
+                                 style="
+                      background: rgba(249, 115, 22, 0.1);
+                      border: 1px solid var(--accent);
+                    ">
+                                <div class="delivery-icon transit">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="delivery-info">
+                                    <h4>
+                                        DEL-2024-1248
+                                        <span style="color: var(--accent); font-size: 12px">(Current)</span>
+                                    </h4>
+                                    <p>123 Main Street • 1.2 km away</p>
+                                </div>
+                                <span style="font-weight: 600; color: var(--accent)">15 min</span>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon assigned">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="delivery-info">
+                                    <h4>DEL-2024-1249</h4>
+                                    <p>456 Oak Avenue • 3.5 km away</p>
+                                </div>
+                                <span style="font-weight: 600; color: var(--text-secondary)">25 min</span>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon assigned">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="delivery-info">
+                                    <h4>DEL-2024-1250</h4>
+                                    <p>789 Pine Road • 5.8 km away</p>
+                                </div>
+                                <span style="font-weight: 600; color: var(--text-secondary)">40 min</span>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon assigned">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="delivery-info">
+                                    <h4>DEL-2024-1251</h4>
+                                    <p>321 Elm Street • 8.2 km away</p>
+                                </div>
+                                <span style="font-weight: 600; color: var(--text-secondary)">55 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Today's Summary -->
+                <div class="card" style="margin-bottom: 24px">
+                    <div class="card-header">
+                        <h3>Today's Summary</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="margin-bottom: 20px">
+                            <div style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 8px;
+                    ">
+                                <span style="color: var(--text-secondary); font-size: 14px">Completion Rate</span>
+                                <span style="font-weight: 600">67%</span>
+                            </div>
+                            <div style="
+                      height: 8px;
+                      background: var(--border);
+                      border-radius: 4px;
+                      overflow: hidden;
+                    ">
+                                <div style="
+                        width: 67%;
+                        height: 100%;
+                        background: var(--success);
+                        border-radius: 4px;
+                      "></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 20px">
+                            <div style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 8px;
+                    ">
+                                <span style="color: var(--text-secondary); font-size: 14px">On-Time Delivery</span>
+                                <span style="font-weight: 600">88%</span>
+                            </div>
+                            <div style="
+                      height: 8px;
+                      background: var(--border);
+                      border-radius: 4px;
+                      overflow: hidden;
+                    ">
+                                <div style="
+                        width: 88%;
+                        height: 100%;
+                        background: var(--accent);
+                        border-radius: 4px;
+                      "></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 8px;
+                    ">
+                                <span style="color: var(--text-secondary); font-size: 14px">Customer Rating</span>
+                                <span style="font-weight: 600">4.9 ⭐</span>
+                            </div>
+                            <div style="
+                      height: 8px;
+                      background: var(--border);
+                      border-radius: 4px;
+                      overflow: hidden;
+                    ">
+                                <div style="
+                        width: 98%;
+                        height: 100%;
+                        background: var(--warning);
+                        border-radius: 4px;
+                      "></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Today -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Completed Today</h3>
+                        <span style="color: var(--success); font-size: 14px">8 deliveries</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>DEL-2024-1247</h4>
+                                    <p>456 Oak Avenue</p>
+                                    <span class="activity-time">30 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>DEL-2024-1246</h4>
+                                    <p>789 Pine Road</p>
+                                    <span class="activity-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>DEL-2024-1245</h4>
+                                    <p>321 Elm Street</p>
+                                    <span class="activity-time">1.5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>DEL-2024-1244</h4>
+                                    <p>654 Maple Drive</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

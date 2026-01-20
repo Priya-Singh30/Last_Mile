@@ -1,0 +1,158 @@
+﻿@{
+    ViewData["Title"] = "CustomerSupport page";
+    Layout = "~/Views/Shared/_Customer.cshtml";
+
+}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>My Invoices</h1>
+                <p>View and manage your billing history</p>
+            </div>
+            <div class="header-right">
+                <select class="date-filter">
+                    <option>All Time</option>
+                    <option>Last 30 Days</option>
+                    <option>Last 3 Months</option>
+                    <option>Last Year</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Invoice Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-value">24</span>
+                    <span class="stat-label">Total Invoices</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-value">$1,245</span>
+                    <span class="stat-label">Total Paid</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                <div class="stat-content">
+                    <span class="stat-value">$125</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoices List -->
+        <div class="card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Invoice ID</th>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>#INV-024</strong></td>
+                        <td>#DEL-001</td>
+                        <td>Jan 17, 2024</td>
+                        <td><strong>$125.00</strong></td>
+                        <td><span class="status status-pending">Pending</span></td>
+                        <td class="actions">
+                            <button class="btn btn-small btn-primary">
+                                <i class="fas fa-credit-card"></i> Pay Now
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#INV-023</strong></td>
+                        <td>#DEL-098</td>
+                        <td>Jan 15, 2024</td>
+                        <td><strong>$89.50</strong></td>
+                        <td><span class="status status-delivered">Paid</span></td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#INV-022</strong></td>
+                        <td>#DEL-095</td>
+                        <td>Jan 12, 2024</td>
+                        <td><strong>$156.00</strong></td>
+                        <td><span class="status status-delivered">Paid</span></td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#INV-021</strong></td>
+                        <td>#DEL-089</td>
+                        <td>Jan 08, 2024</td>
+                        <td><strong>$45.00</strong></td>
+                        <td><span class="status status-delivered">Paid</span></td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#INV-020</strong></td>
+                        <td>#DEL-082</td>
+                        <td>Jan 03, 2024</td>
+                        <td><strong>$210.00</strong></td>
+                        <td><span class="status status-delivered">Paid</span></td>
+                        <td class="actions">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <span class="page-info">Showing 1-5 of 24 invoices</span>
+                <div class="page-controls">
+                    <button class="page-btn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

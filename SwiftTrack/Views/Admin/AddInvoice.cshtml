@@ -1,0 +1,124 @@
+﻿@model DeliveryTrackingSystem.Models.Invoice
+
+@{
+    ViewData["Title"] = "Create Invoice";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<div class="content-wrapper">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <a asp-controller="Admin"
+           asp-action="CreateInvoice"
+           class="text-decoration-none text-muted">
+            ← Back to Calculator
+        </a>
+      
+
+        <h2 class="fw-semibold mt-2">Create Invoice</h2>
+        <p class="text-muted">
+            Review the details below and generate the invoice.
+        </p>
+    </div>
+
+    <!-- Invoice Card -->
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="AddInvoice" method="post">
+
+                <div class="row g-4">
+
+                    <!-- LEFT -->
+                    <div class="col-md-6">
+
+                        <h5 class="fw-semibold mb-3">Shipment Details</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Pickup Pincode</label>
+                            <input class="form-control"
+                                   value="@Model.PickupPincode"
+                                   readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Drop Pincode</label>
+                            <input class="form-control"
+                                   value="@Model.DropPincode"
+                                   readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Weight (kg)</label>
+                            <input class="form-control"
+                                   value="@Model.Weight"
+                                   readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Distance</label>
+                            <input class="form-control"
+                                   value="@Model.DistanceKm km"
+                                   readonly />
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col-md-6">
+
+                        <h5 class="fw-semibold mb-3">Invoice Summary</h5>
+
+                        <div class="border rounded p-3 mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping Cost</span>
+                                <strong>₹ @Model.ShippingCost</strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Payment Status</span>
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+                            </div>
+
+                            <hr />
+
+                            <div class="d-flex justify-content-between fs-5">
+                                <span>Total</span>
+                                <strong>₹ @Model.ShippingCost</strong>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Fields -->
+                        <input type="hidden" asp-for="PickupPincode" />
+                        <input type="hidden" asp-for="DropPincode" />
+                        <input type="hidden" asp-for="Weight" />
+                        <input type="hidden" asp-for="DistanceKm" />
+                        <input type="hidden" asp-for="ShippingCost" />
+                        <input type="hidden" asp-for="DeliveryId" />
+                        <input type="hidden" name="PaymentStatus" value="Pending" />
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="submit"
+                                    class="btn btn-success">
+                                <i class="fas fa-file-invoice me-2"></i>
+                                Generate Invoice
+                            </button>
+
+                            <a asp-controller="Admin"
+                               asp-action="AdminBilling"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

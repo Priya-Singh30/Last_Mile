@@ -1,0 +1,95 @@
+﻿@using DeliveryTrackingSystem.Models
+@model List<SwiftTrack.ViewModel.AdminDeliveryVM>
+@{
+    ViewData["Title"] = "Deliveries";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+    var selected = ViewBag.SelectedStatus as string ?? "All";
+}
+
+
+<!-- Header -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <h1>Deliveries Management</h1>
+        <p>Manage all delivery assignments</p>
+    </div>
+    <form method="get">
+    <div class="header-right">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            
+            <input type="text" name="search" placeholder="Search deliveries..." />
+        </div>
+    </form>
+
+        <a asp-controller="Admin" asp-action="AddDelivery" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Delivery
+        </a>
+    </div>
+</header>
+
+<!-- Filters -->
+<div class="filters-bar">
+    <a asp-action="AdminDeliveries" asp-route-status="All"
+       class="filter-btn @(selected == "All" ? "active" : "")">All</a>
+    <a asp-action="AdminDeliveries" asp-route-status="Pending"
+       class="filter-btn @(selected == "Pending" ? "active" : "")">Pending</a>
+    <a asp-action="AdminDeliveries" asp-route-status="Assigned"
+       class="filter-btn @(selected == "Assigned" ? "active" : "")">Assigned</a>
+    <a asp-action="AdminDeliveries" asp-route-status="InTransit"
+       class="filter-btn @(selected == "InTransit" ? "active" : "")">In Transit</a>
+    <a asp-action="AdminDeliveries" asp-route-status="Completed"
+       class="filter-btn @(selected == "Delivered" ? "active" : "")">Delivered</a>
+    <a asp-action="AdminDeliveries" asp-route-status="Cancelled"
+       class="filter-btn @(selected == "Cancelled" ? "active" : "")">Cancelled</a>
+</div>
+
+<!-- Deliveries Table -->
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Destination</th>
+                <th>Agent</th>
+                <th>Status</th>
+                <th>Delivery Date</th>
+                <th>ETA</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var d in Model)
+            {
+                <tr>
+                    <td><strong>#DEL-@d.OrderNumber</strong></td>
+                    <td>@d.CustomerName
+                        
+                    </td>
+                  
+                    <td>@d.Address</td>
+                    <td>@d.AgentName
+                    </td>
+                    <td>
+                        <span class="status status-@d.Status.ToLower()">
+                            @d.Status
+                        </span>
+                    </td>
+                    <td>@d.ETA</td>
+                    <td class="actions">
+                        <a class="action-btn"><i class="fas fa-eye"></i></a>
+                        <a class="action-btn"><i class="fas fa-edit"></i></a>
+                        <a class="action-btn danger"><i class="fas fa-trash"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+        
+
+            
+            
+</div>
+

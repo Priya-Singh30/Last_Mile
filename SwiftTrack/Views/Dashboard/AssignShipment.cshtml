@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Assign Shipment";
+    Layout = "~/Views/Shared/_Login.cshtml";
+}
+
+<div class="gradient-bg min-vh-100 p-4">
+    <div class="container">
+        <div class="card shadow-lg border-0 col-lg-8 mx-auto">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 text-purple"><i class="fas fa-plus-circle me-2"></i>Assign New Shipment</h5>
+            </div>
+            <div class="card-body">
+                <form action="/Admin/SaveShipment" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Tracking ID</label>
+                            <input type="text" class="form-control" name="TrackingId" placeholder="TRK123456" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" name="CustomerName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Select Agent</label>
+                            <select class="form-select" name="AgentName">
+                                <option value="Rajesh Kumar">Rajesh Kumar</option>
+                                <option value="Priya Sharma">Priya Sharma</option>
+                                <option value="Amit Singh">Amit Singh</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Priority</label>
+                            <select class="form-select" name="Priority">
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-purple w-100">Create Shipment</button>
+                            <a asp-controller="Dashboard" asp-action="Admin" asp-fragment="shipments" class="btn btn-light w-100 mt-2">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

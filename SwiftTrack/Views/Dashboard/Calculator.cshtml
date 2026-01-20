@@ -1,0 +1,204 @@
+﻿@{
+    ViewData["Title"] = "Admin page";
+    Layout = "_Login";
+
+}
+<!-- ========== SHIPPING CALCULATOR ========== -->
+<div class="gradient-bg min-vh-100 p-3 p-md-4">
+    <!-- Header -->
+    <div class="container-fluid mb-4">
+        <div class="card shadow-lg border-0">
+            <div class="card-body">
+                <button class="btn btn-link text-decoration-none mb-3 p-0" id="backToDashboard">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </button>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="icon-circle bg-gradient-yellow">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-0">Shipping Cost Calculator</h4>
+                        <p class="text-muted mb-0 small">Calculate delivery cost and estimate time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row g-4">
+            <!-- Input Form -->
+            <div class="col-lg-6">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4">Shipment Details</h5>
+                        <form id="calculatorForm">
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-map-marker-alt text-success me-2"></i>
+                                    Pickup Pincode
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="pickupPincode" placeholder="Enter pickup pincode" maxlength="6" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                                    Drop Pincode
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="dropPincode" placeholder="Enter drop pincode" maxlength="6" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-box text-primary me-2"></i>
+                                    Weight (kg)
+                                </label>
+                                <input type="number" class="form-control form-control-lg" id="weight" placeholder="Enter package weight" step="0.1" min="0" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-credit-card text-purple me-2"></i>
+                                    Payment Mode
+                                </label>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div class="payment-mode active" data-mode="prepaid">
+                                            <i class="fas fa-credit-card"></i>
+                                            <span>Prepaid</span>
+                                            <span class="discount-badge">10% OFF</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="payment-mode" data-mode="postpaid">
+                                            <i class="fas fa-box"></i>
+                                            <span>Postpaid</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                                    <i class="fas fa-calculator me-2"></i>
+                                    <span id="calculateBtnText">Calculate</span>
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-lg" id="resetBtn">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="col-lg-6">
+                <!-- Results Card -->
+                <div class="card shadow-lg border-0 mb-4" id="resultsCard">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4">Calculation Results</h5>
+                        <div id="resultsContent" class="text-center py-5">
+                            <i class="fas fa-calculator fa-4x text-muted mb-3"></i>
+                            <p class="text-muted">Enter details and click calculate</p>
+                            <p class="text-muted small">to see shipping cost estimate</p>
+                        </div>
+                        <div id="resultsData" style="display: none;">
+                            <div class="result-card bg-gradient-success text-white mb-3">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="result-icon">
+                                            <i class="fas fa-dollar-sign"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 small opacity-75">Shipment Cost</p>
+                                            <h3 class="mb-0" id="resultCost">₹0</h3>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-white text-success" id="discountBadge" style="display: none;">10% OFF</span>
+                                </div>
+                            </div>
+                            <div class="result-card bg-gradient-blue text-white mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="result-icon">
+                                        <i class="fas fa-route"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 small opacity-75">Distance</p>
+                                        <h3 class="mb-0" id="resultDistance">0 km</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-card bg-gradient-purple text-white mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="result-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 small opacity-75">Estimated Time</p>
+                                        <h3 class="mb-0" id="resultTime">0 hours</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-card bg-gradient-orange text-white mb-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="result-icon">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 small opacity-75">Expected Delivery</p>
+                                        <h4 class="mb-0" id="resultDate">-</h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pricing Breakdown -->
+                            <div class="bg-light rounded p-3">
+                                <h6 class="mb-3 small">Pricing Breakdown</h6>
+                                <div class="d-flex justify-content-between mb-2 small">
+                                    <span class="text-muted">Base Cost (<span id="breakdownWeight">0</span> kg)</span>
+                                    <span id="breakdownBase">₹0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 small">
+                                    <span class="text-muted">Distance Charge (<span id="breakdownDistKm">0</span> km)</span>
+                                    <span id="breakdownDist">₹0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 small" id="breakdownDiscountRow" style="display: none !important;">
+                                    <span class="text-success">Prepaid Discount (10%)</span>
+                                    <span class="text-success" id="breakdownDiscount">-₹0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between pt-2 border-top">
+                                    <strong>Total</strong>
+                                    <strong id="breakdownTotal">₹0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Visualization -->
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-body">
+                        <h5 class="mb-4">Route Visualization</h5>
+                        <div class="map-placeholder">
+                            <div class="map-content" id="mapContent">
+                                <i class="fas fa-map-marker-alt fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">Map will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="card shadow-lg border-0 bg-gradient-indigo text-white">
+                    <div class="card-body">
+                        <h6 class="text-white mb-3">💡 Pricing Tips</h6>
+                        <ul class="list-unstyled mb-0 small text-white-75">
+                            <li class="mb-2">• Prepaid shipments get 10% discount on total cost</li>
+                            <li class="mb-2">• Base rate: ₹50 per kg + ₹5 per km distance</li>
+                            <li class="mb-2">• Bulk orders may qualify for additional discounts</li>
+                            <li class="mb-0">• Delivery time may vary based on location and weather</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

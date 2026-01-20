@@ -1,0 +1,263 @@
+﻿
+@{
+    ViewData["Title"] = "Agents";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<!-- Header -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <h1>Delivery Agents</h1>
+        <p>Manage your delivery team</p>
+    </div>
+
+    <div class="header-right">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search agents..." />
+        </div>
+
+        <a asp-controller="Admin" asp-action="AddAgent" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Agent
+        </a>
+    </div>
+</header>
+
+<!-- Agent Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-users"></i>
+        </div>
+        <h3>24</h3>
+        <p>Total Agents</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-user-check"></i>
+        </div>
+        <h3>18</h3>
+        <p>Active Now</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fas fa-user-clock"></i>
+        </div>
+        <h3>4</h3>
+        <p>On Break</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon red">
+            <i class="fas fa-user-times"></i>
+        </div>
+        <h3>2</h3>
+        <p>Offline</p>
+    </div>
+</div>
+
+<!-- Agents Grid -->
+<div class="agents-grid">
+    <div class="agent-card">
+        <div class="agent-status active"></div>
+        <div class="agent-avatar large">MJ</div>
+        <h3>Mike Johnson</h3>
+        <p class="agent-role">Senior Driver</p>
+        <div class="agent-stats">
+            <div class="agent-stat">
+                <span class="value">156</span>
+                <span class="label">Deliveries</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">4.9</span>
+                <span class="label">Rating</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">98%</span>
+                <span class="label">On-Time</span>
+            </div>
+        </div>
+
+        <div class="agent-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Downtown Area</span>
+        </div>
+        <div class="agent-actions">
+            <button class="btn btn-small">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn btn-small btn-secondary">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+
+    <div class="agent-card">
+        <div class="agent-status active"></div>
+        <div class="agent-avatar large">EW</div>
+        <h3>Emma Wilson</h3>
+        <p class="agent-role">Driver</p>
+        <div class="agent-stats">
+            <div class="agent-stat">
+                <span class="value">98</span>
+                <span class="label">Deliveries</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">4.8</span>
+                <span class="label">Rating</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">95%</span>
+                <span class="label">On-Time</span>
+            </div>
+        </div>
+        <div class="agent-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Eastside District</span>
+        </div>
+        <div class="agent-actions">
+            <button class="btn btn-small">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn btn-small btn-secondary">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+
+    <div class="agent-card">
+        <div class="agent-status active"></div>
+        <div class="agent-avatar large">DL</div>
+        <h3>David Lee</h3>
+        <p class="agent-role">Driver</p>
+        <div class="agent-stats">
+            <div class="agent-stat">
+                <span class="value">203</span>
+                <span class="label">Deliveries</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">4.7</span>
+                <span class="label">Rating</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">92%</span>
+                <span class="label">On-Time</span>
+            </div>
+        </div>
+        <div class="agent-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Suburbs Area</span>
+        </div>
+        <div class="agent-actions">
+            <button class="btn btn-small">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn btn-small btn-secondary">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+
+    <div class="agent-card">
+        <div class="agent-status idle"></div>
+        <div class="agent-avatar large">SB</div>
+        <h3>Sara Brown</h3>
+        <p class="agent-role">Driver</p>
+        <div class="agent-stats">
+            <div class="agent-stat">
+                <span class="value">87</span>
+                <span class="label">Deliveries</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">4.9</span>
+                <span class="label">Rating</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">97%</span>
+                <span class="label">On-Time</span>
+            </div>
+        </div>
+        <div class="agent-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>On Break</span>
+        </div>
+        <div class="agent-actions">
+            <button class="btn btn-small">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn btn-small btn-secondary">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+
+    <div class="agent-card">
+        <div class="agent-status offline"></div>
+        <div class="agent-avatar large">JT</div>
+        <h3>James Taylor</h3>
+        <p class="agent-role">Driver</p>
+        <div class="agent-stats">
+            <div class="agent-stat">
+                <span class="value">45</span>
+                <span class="label">Deliveries</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">4.6</span>
+                <span class="label">Rating</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">90%</span>
+                <span class="label">On-Time</span>
+            </div>
+        </div>
+        <div class="agent-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Offline</span>
+        </div>
+        <div class="agent-actions">
+            <button class="btn btn-small">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn btn-small btn-secondary">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+
+    <div class="agent-card">
+        <div class="agent-status active"></div>
+        <div class="agent-avatar large">AM</div>
+        <h3>Anna Martinez</h3>
+        <p class="agent-role">Senior Driver</p>
+        <div class="agent-stats">
+            <div class="agent-stat">
+                <span class="value">312</span>
+                <span class="label">Deliveries</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">5.0</span>
+                <span class="label">Rating</span>
+            </div>
+            <div class="agent-stat">
+                <span class="value">99%</span>
+                <span class="label">On-Time</span>
+            </div>
+        </div>
+        <div class="agent-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Harbor District</span>
+        </div>
+        <div class="agent-actions">
+            <button class="btn btn-small">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn btn-small btn-secondary">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+        </div>
+    </div>
+</div>
+
+</div>

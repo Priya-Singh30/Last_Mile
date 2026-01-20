@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Routemap Policy";
+    Layout = "~/Views/Shared/_Agent.cshtml";
+
+}
+<div class="dashboard-layout">
+    
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>Route Map</h1>
+                <p>Navigate to your delivery destinations</p>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-sync"></i> Refresh
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-route"></i> Optimize Route
+                </button>
+            </div>
+        </header>
+
+        <div class="route-map-layout">
+            <!-- Full Map -->
+            <div class="card map-card full-map">
+                <div class="map-placeholder xlarge">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Interactive Navigation Map</p>
+                    <span>GPS tracking enabled</span>
+                    <div class="map-overlay">
+                        <div class="current-location">
+                            <i class="fas fa-location-arrow"></i>
+                            <span>Your Location</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Route Stops -->
+            <div class="card route-stops-card">
+                <div class="card-header">
+                    <h3>Today's Route</h3>
+                    <span class="stops-count">3 stops remaining</span>
+                </div>
+                <div class="route-stops">
+                    <div class="route-stop completed">
+                        <div class="stop-marker">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="stop-info">
+                            <small>Stop 1 - Completed</small>
+                            <strong>Warehouse A, Downtown</strong>
+                            <span>Pickup completed at 9:15 AM</span>
+                        </div>
+                    </div>
+                    <div class="route-stop completed">
+                        <div class="stop-marker">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="stop-info">
+                            <small>Stop 2 - Completed</small>
+                            <strong>789 Elm Road, Suburbs</strong>
+                            <span>Delivered at 10:30 AM</span>
+                        </div>
+                    </div>
+                    <div class="route-stop current">
+                        <div class="stop-marker">
+                            <span>3</span>
+                        </div>
+                        <div class="stop-info">
+                            <small>Stop 3 - Current</small>
+                            <strong>123 Oak Street, Uptown</strong>
+                            <span>ETA: 2:30 PM (15 min away)</span>
+                        </div>
+                        <button class="btn btn-small btn-primary">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                    <div class="route-stop upcoming">
+                        <div class="stop-marker">
+                            <span>4</span>
+                        </div>
+                        <div class="stop-info">
+                            <small>Stop 4 - Upcoming</small>
+                            <strong>Warehouse B, Eastside</strong>
+                            <span>Pickup scheduled</span>
+                        </div>
+                    </div>
+                    <div class="route-stop upcoming">
+                        <div class="stop-marker">
+                            <span>5</span>
+                        </div>
+                        <div class="stop-info">
+                            <small>Stop 5 - Upcoming</small>
+                            <strong>456 Pine Avenue, Westend</strong>
+                            <span>ETA: 4:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-summary">
+                    <div class="summary-item">
+                        <i class="fas fa-road"></i>
+                        <span>18.5 km remaining</span>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-clock"></i>
+                        <span>~2h 30m total</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

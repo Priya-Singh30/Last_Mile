@@ -1,0 +1,150 @@
+﻿@{
+    ViewData["Title"] = "Proof of delivery";
+    Layout = "~/Views/Shared/_Agent.cshtml";
+
+}
+<div class="dashboard-layout">
+    
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>Proof of Delivery</h1>
+                <p>Capture delivery confirmation</p>
+            </div>
+        </header>
+
+        <!-- Current Delivery -->
+        <div class="pod-layout">
+            <div class="card pod-form-card">
+                <div class="card-header">
+                    <h3>Current Delivery #DEL-001</h3>
+                    <span class="status status-transit">In Transit</span>
+                </div>
+
+                <div class="delivery-summary">
+                    <div class="summary-row">
+                        <span class="label">Customer:</span>
+                        <span class="value">John Doe</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Address:</span>
+                        <span class="value">123 Oak Street, Uptown</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Package:</span>
+                        <span class="value">2 items (5.2 kg)</span>
+                    </div>
+                </div>
+
+                <div class="pod-sections">
+                    <!-- Photo Capture -->
+                    <div class="pod-section">
+                        <h4><i class="fas fa-camera"></i> Delivery Photo</h4>
+                        <div class="photo-capture">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-image"></i>
+                                <p>No photo captured</p>
+                            </div>
+                            <button class="btn btn-secondary full-width">
+                                <i class="fas fa-camera"></i> Take Photo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Signature Capture -->
+                    <div class="pod-section">
+                        <h4><i class="fas fa-signature"></i> Customer Signature</h4>
+                        <div class="signature-pad">
+                            <div class="signature-area">
+                                <p>Sign here</p>
+                            </div>
+                            <div class="signature-actions">
+                                <button class="btn btn-small btn-secondary">
+                                    <i class="fas fa-eraser"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipient Name -->
+                    <div class="pod-section">
+                        <h4><i class="fas fa-user"></i> Recipient Details</h4>
+                        <div class="form-group">
+                            <label>Recipient Name</label>
+                            <input type="text" placeholder="Enter recipient name" />
+                        </div>
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            <select>
+                                <option>Customer (Self)</option>
+                                <option>Family Member</option>
+                                <option>Colleague</option>
+                                <option>Security/Reception</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="pod-section">
+                        <h4><i class="fas fa-sticky-note"></i> Delivery Notes</h4>
+                        <textarea placeholder="Add any notes about the delivery..."></textarea>
+                    </div>
+                </div>
+
+                <div class="pod-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-check"></i> Confirm Delivery
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent PODs -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Confirmations</h3>
+                </div>
+                <div class="recent-pods">
+                    <div class="pod-item">
+                        <div class="pod-thumbnail">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="pod-details">
+                            <strong>#DEL-003</strong>
+                            <span>Robert Brown</span>
+                            <small>Delivered at 1:45 PM</small>
+                        </div>
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <div class="pod-item">
+                        <div class="pod-thumbnail">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="pod-details">
+                            <strong>#DEL-004</strong>
+                            <span>Lisa Wang</span>
+                            <small>Delivered at 11:20 AM</small>
+                        </div>
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <div class="pod-item">
+                        <div class="pod-thumbnail">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="pod-details">
+                            <strong>#DEL-005</strong>
+                            <span>Tom Garcia</span>
+                            <small>Delivered at 10:05 AM</small>
+                        </div>
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

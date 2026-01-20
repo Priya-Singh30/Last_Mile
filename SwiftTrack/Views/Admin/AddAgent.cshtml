@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Add Agent";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+<div class="content-wrapper">
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-semibold">Add New Delivery Agent</h2>
+        <p class="text-muted">
+            Complete the form below to add a new delivery agent to the team.
+        </p>
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="post" action="/Admin/AddAgent">
+
+                <div class="row g-4">
+
+                    <!-- Avatar Upload -->
+                    <div class="col-md-3 text-center">
+                        <div class="rounded-circle bg-primary bg-opacity-10
+                                    d-flex align-items-center justify-content-center
+                                    mx-auto mb-3"
+                             style="width:140px;height:140px;">
+                            <span class="fs-1 fw-semibold text-primary">NA</span>
+                        </div>
+
+                        <label class="btn btn-outline-primary btn-sm">
+                            Upload Photo
+                            <input type="file" hidden />
+                        </label>
+                    </div>
+
+                    <!-- Form Fields -->
+                    <div class="col-md-9">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="FirstName" class="form-control" placeholder="Nick" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="LastName" class="form-control" placeholder="Anderson" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" name="Email"
+                                       placeholder="nick.anderson@email.com">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" class="form-control" name="Phone"
+                                       placeholder="+1 555-123-4567" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Role</label>
+                                <select class="form-select">
+                                    <option value="Agent">Agent</option>
+                                    
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" name="Password" required>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-md-12">
+                                <label class="form-label d-block">Status</label>
+
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           name="status" checked>
+                                    <label class="form-check-label text-success">
+                                        Active
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           name="status">
+                                    <label class="form-check-label text-muted">
+                                        Inactive
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="col-md-12">
+                                <label class="form-label">Notes</label>
+                                <textarea name="Notes" class="form-control" rows="4"
+                                          placeholder="Experienced driver in the downtown area, available for night shifts."></textarea>
+                                <small class="text-muted">Optional</small>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Save Agent
+                    </button>
+                    <a asp-controller="Admin" asp-action="Agents"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
